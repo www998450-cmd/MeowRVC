@@ -431,7 +431,7 @@ class RVCOnnxEngine {
                     val genAudio = (genOut.get("audio").get() as OnnxTensor).floatBuffer
                     val audioArr = FloatArray(genAudio.remaining()).also { genAudio.get(it) }
                     Log.e("RVC", "  generator ${(System.nanoTime()-tGen)/1_000_000}ms")
-                    allOutput.add(audioArr)
+                    allOutput.add(audioArr.copyOf(minOf(audioArr.size, segSamples * 3)))
                 }
                 } catch (e: Exception) {
                     Log.e("RVC", "Segment $seg failed", e)
